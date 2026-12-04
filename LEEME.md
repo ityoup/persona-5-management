@@ -41,3 +41,18 @@ docker compose down -v           # la detiene y BORRA la base de datos
   Si la API no responde (por ejemplo, en el APK de Android) sigue funcionando con el
   almacenamiento local del navegador.
 - Si la base está vacía, el navegador sube los datos que ya tenía guardados.
+
+## Sincronización con Tududi
+Pon en `.env` (junto a `docker-compose.yml`):
+```
+TUDUDI_URL=http://192.168.1.222:3002
+TUDUDI_TOKEN=tt_...            # Tududi > Perfil > API Keys
+TUDUDI_AREA=Trabajo            # área para las tareas cuyo proyecto no se llama como ninguna área
+TUDUDI_SYNC_MIN=2              # cada cuántos minutos
+```
+- Las tareas pendientes de Tududi aparecen en la app (etiqueta «Tududi»).
+- Las tareas creadas en la app se crean en Tududi, en el proyecto que se llame como su área (o en la bandeja).
+- Completar, reabrir, renombrar y cambiar la fecha viaja en los dos sentidos. Completar en Tududi también da XP y puntos.
+- Si borras o cancelas una tarea pendiente en Tududi, desaparece de la app. **Para borrar una tarea vinculada, bórrala en Tududi**
+  (si la borras solo en la app, vuelve a aparecer en la siguiente sincronización).
+- Los hábitos no se sincronizan, solo las tareas. Activa la sincronización en un solo servidor.

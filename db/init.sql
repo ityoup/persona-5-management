@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS habitos (
   desde    DATE NOT NULL,
   pk_fecha DATE NULL COMMENT 'Último día en que se otorgó el punto por completar',
   orden    INT NOT NULL DEFAULT 0,
+  tududi_uid VARCHAR(32) NULL COMMENT 'uid del hábito en Tududi',
+  td_sig     VARCHAR(200) NULL COMMENT 'Título en la última sincronización',
+  td_hechos  TEXT NULL COMMENT 'JSON {fecha: id del completado en Tududi} ya sincronizados',
   CONSTRAINT fk_hab_area FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 );
 
@@ -46,6 +49,11 @@ CREATE TABLE IF NOT EXISTS tareas (
   pt       TINYINT(1) NOT NULL DEFAULT 0,
   creada   BIGINT NULL,
   orden    INT NOT NULL DEFAULT 0,
+  tududi_uid VARCHAR(32) NULL COMMENT 'uid de la tarea en Tududi si viene de allá',
+  td_hecha   TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Último estado completado sincronizado con Tududi',
+  td_sig     VARCHAR(200) NULL COMMENT 'Título|fecha en la última sincronización (para detectar quién editó)',
+  padre_id   VARCHAR(32) NULL COMMENT 'Tarea padre si es una subtarea',
+  INDEX ix_tududi (tududi_uid),
   CONSTRAINT fk_tarea_area FOREIGN KEY (area_id) REFERENCES areas(id) ON DELETE CASCADE
 );
 
@@ -68,4 +76,12 @@ CREATE TABLE IF NOT EXISTS registro (
   puntos  SMALLINT UNSIGNED NULL,
   titulo  VARCHAR(120) NULL,
   t       BIGINT NOT NULL
+);
+
+-- Elementos vinculados con Tududi que se borraron en la app y falta borrar allá
+CREATE TABLE IF NOT EXISTS tududi_borrar (
+  tipo   VARCHAR(8) NOT NULL COMMENT 'task | habit',
+  uid    VARCHAR(32) NOT NULL,
+  creado TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (tipo, uid)
 );
