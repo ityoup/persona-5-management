@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Confidant</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--s:#111;--s2:#1c1c1c;--r:#e4002b;--r2:#8f0019;--w:#f6f6f6;--m:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--k);color:var(--w);font:500 17px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;background:repeating-linear-gradient(115deg,#000 0 22px,#070707 22px 44px)}
+header{padding:6px 18px 10px;display:flex;align-items:center;gap:10px;flex:none}
+header h1{font:400 32px/1 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;background:var(--r);padding:6px 16px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);max-width:max-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header .back{background:none;border:0;color:var(--w);font:400 26px Anton,sans-serif;padding:4px 8px;cursor:pointer}
+#lang{margin-left:auto;background:var(--w);color:var(--k);border:0;font:400 16px Anton,sans-serif;padding:9px 14px 7px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);cursor:pointer;min-height:38px}
+#logo{width:42px;height:42px;flex:none;transform:rotate(6deg)}#logo svg{width:100%;height:100%;display:block}
+#brand{padding:10px 18px 0;font:400 13px Anton,sans-serif;letter-spacing:5px;color:var(--r);flex:none}
+main{flex:1;overflow-y:auto;padding:6px 16px 104px}
+.card{background:var(--s);border-left:6px solid var(--r);padding:12px 14px;margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);cursor:pointer;position:relative}
+.card.st{cursor:default}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.name{font:400 26px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.arc{color:var(--r);font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.lv{font:400 40px/1 Anton,sans-serif;color:var(--w);text-align:right}
+.lv small{display:block;font:700 13px "Barlow Condensed",sans-serif;color:var(--m);letter-spacing:1px}
+.bar{height:10px;background:#2a2a2a;margin-top:8px;transform:skewX(-20deg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--r);animation:fill .8s ease-out}
+.xp{font-size:14px;color:var(--m);margin-top:4px}
+.btn{font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;background:var(--r);color:var(--w);border:0;padding:12px 18px 10px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);min-height:46px}
+.btn.alt{background:var(--w);color:var(--k)}
+.btn.ghost{background:var(--s2);color:var(--w)}
+.btn.sm{font-size:16px;min-height:38px;padding:9px 14px 7px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav button:focus-visible,.chip:focus-visible,#lang:focus-visible,.ck:focus-visible,.tt:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+.fab{position:fixed;right:max(18px,calc(50% - 242px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;font-size:22px;padding:14px 22px 12px;box-shadow:0 0 0 3px #000}
+nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:#000;border-top:3px solid var(--r);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--m);font:400 15px Anton,sans-serif;text-transform:uppercase;padding:16px 0 12px;cursor:pointer;min-width:0}
+nav button.on{color:var(--k);background:var(--w);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.empty{text-align:center;padding:30px 18px;color:var(--m)}
+.empty b{display:block;font:400 28px Anton,sans-serif;color:var(--w);text-transform:uppercase;margin-bottom:6px}
+.empty .btn{margin:16px 4px 0}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1}
+.sec{font:400 20px Anton,sans-serif;text-transform:uppercase;margin:18px 0 8px;border-bottom:2px solid var(--r);padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font:700 14px "Barlow Condensed",sans-serif;color:var(--m);letter-spacing:1px}
+.tag{display:inline-block;background:var(--r);color:var(--w);font:700 13px "Barlow Condensed",sans-serif;padding:1px 8px;letter-spacing:1px;text-transform:uppercase;margin-right:6px}
+.tag.w{background:var(--w);color:var(--k)}.tag.g{background:#333}
+.log{border-left:3px solid var(--r);padding:6px 12px;margin-bottom:8px;background:var(--s)}
+.log small{color:var(--m);display:block}
+.it{display:flex;align-items:center;gap:10px;background:var(--s);border-left:4px solid var(--r);padding:8px 10px;margin-bottom:8px}
+.it.ok{border-left-color:#444}.it.ok .tt b{text-decoration:line-through;color:var(--m)}
+.ck{width:44px;height:44px;flex:none;background:#000;border:2px solid var(--r);color:transparent;cursor:pointer;padding:0;display:grid;place-items:center;transform:skewX(-8deg)}
+.ck svg,.ck i{transform:skewX(8deg)}.sp{width:44px;flex:none}
+.ck svg{width:26px;height:26px}
+.it.ok .ck{background:var(--r);color:var(--w)}
+.ck:active{transform:skewX(-8deg) scale(.88)}
+.tt{flex:1;min-width:0;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0}
+.tt b{display:block;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--m)}
+.fire{color:#ff8a3d;font-weight:700}
+.qx{font:400 18px Anton,sans-serif;color:var(--r);white-space:nowrap}
+.it.ok .qx{color:var(--m)}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#ov.show{display:flex}
+#sheet{width:100%;max-width:520px;max-height:92%;overflow-y:auto;background:var(--s);border-top:6px solid var(--r);padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sheet h2{font:400 30px Anton,sans-serif;text-transform:uppercase;margin:0 0 12px}
+label{display:block;font:700 15px "Barlow Condensed",sans-serif;color:var(--m);letter-spacing:1px;margin:12px 0 4px;text-transform:uppercase}
+input,textarea,select{width:100%;background:#000;color:var(--w);border:2px solid #333;border-left:5px solid var(--r);padding:11px 12px;font:500 18px "Barlow Condensed",sans-serif;border-radius:0}
+textarea{min-height:84px;resize:vertical}
+.err{color:#ff5a72;font-size:15px;min-height:18px;margin-top:6px}
+.acts{display:flex;gap:10px;margin-top:16px}.acts .btn{flex:1}
+.step{display:flex;align-items:center;gap:10px}.step button{width:54px;font-size:26px}
+.step output{flex:1;text-align:center;font:400 40px Anton,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#000;color:var(--w);border:2px solid #333;padding:8px 12px;font:700 16px "Barlow Condensed",sans-serif;cursor:pointer;min-width:44px}
+.chip.on{background:var(--r);border-color:var(--r)}
+.days .chip{flex:1;padding:8px 0;text-align:center}
+.hero{display:flex;justify-content:center;margin:6px 0 20px;filter:drop-shadow(7px 7px 0 var(--r))}
+.tarot{aspect-ratio:2/3;background:radial-gradient(circle at 50% 45%,#3a0008 0,#000 70%);border:3px solid var(--w);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;position:relative;flex:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.tarot:before{content:"";position:absolute;inset:5px;border:1px solid var(--r);pointer-events:none}
+.tarot.big{width:190px;padding:14px 12px;transform:rotate(-2deg)}
+.tarot.mini{width:56px;padding:4px 3px;border-width:2px}
+.tarot .emb{width:84%;flex:none}
+.tn{font:400 20px/1 Anton,sans-serif;letter-spacing:2px}.big .tn{font-size:30px}.mini .tn{font-size:12px;letter-spacing:1px}
+.tname{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;text-align:center}
+.tlv{background:var(--r);font:400 16px Anton,sans-serif;padding:3px 14px 1px;letter-spacing:1px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.enter>*{animation:inn .38s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(n+2){animation-delay:.05s}.enter>*:nth-child(n+4){animation-delay:.1s}.enter>*:nth-child(n+7){animation-delay:.15s}
+#ttl.enter{animation:ttl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes inn{from{opacity:0;transform:translateX(30px) skewX(-6deg)}}
+@keyframes ttl{from{opacity:0;transform:translateX(-40px)}}
+@keyframes fill{from{width:0}}
+.cnt{--on:var(--r);--off:#383838;display:flex;gap:2px;margin-top:5px}
+.cnt span{width:13px;height:13px;color:var(--off);display:block}.cnt span svg{width:100%;height:100%;display:block}
+.cnt span.on{color:var(--on)}
+.cnt.big{gap:4px;margin-top:8px}.cnt.big span{width:22px;height:22px}
+.cnt.ov{--on:#fff;--off:rgba(0,0,0,.5);justify-content:center;gap:5px;margin:16px 0 2px}.cnt.ov span{width:26px;height:26px}
+.cnt span.gain{animation:gain .7s ease-out both}
+@keyframes gain{from{color:var(--off)}45%{color:#fff;transform:scale(1.9) rotate(12deg)}to{color:var(--on);transform:scale(1)}}
+#lvl{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(228,0,43,.96);text-align:center;cursor:pointer;overflow:hidden}
+#lvl.show{display:flex}
+#lvl:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(0,0,0,.2) 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite}
+#lvlt{position:relative;z-index:1;font:400 60px/.95 Anton,sans-serif;text-transform:uppercase;transform:rotate(-6deg);animation:pop .4s cubic-bezier(.2,1.6,.4,1);padding:0 12px}
+#lvlt>span{display:block;font:700 24px "Barlow Condensed",sans-serif;margin-top:14px}
+.up{display:block;font:400 22px Anton,sans-serif;letter-spacing:3px;background:#000;padding:5px 14px 3px;margin:0 auto 16px;width:max-content;max-width:100%}
+@keyframes pop{from{transform:rotate(-6deg) scale(.3);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cfd{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-50px;color:#fff;animation:fall linear infinite}.cf svg{width:100%;display:block}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--w);color:var(--k);font:400 18px Anton,sans-serif;text-transform:uppercase;padding:10px 18px 8px;z-index:25;display:none;max-width:90%;text-align:center}
+/* estadísticas */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.tile{background:var(--s);border-left:4px solid var(--r);padding:10px 12px}
+.tile b{display:block;font:400 36px/1 Anton,sans-serif;color:var(--w)}
+.tile small{display:block;color:var(--m);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px;margin-top:4px}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;background:var(--s);padding:10px}
+.hm span{font:700 11px "Barlow Condensed",sans-serif;color:var(--m);display:flex;align-items:center;padding-right:4px}
+.hm i{display:block;aspect-ratio:1;background:#262626;cursor:pointer;min-width:0}
+.hm i.n{background:transparent;box-shadow:inset 0 0 0 1px #262626;cursor:default}
+.hm i.f{background:transparent;cursor:default}
+.hm i.l1{background:#5a0614}.hm i.l2{background:#94021f}.hm i.l3{background:#e4002b}.hm i.l4{background:#ff5a72}
+.hm i.hoy{box-shadow:0 0 0 2px var(--w)}
+.lg{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:13px;color:var(--m);margin:6px 0 0}
+.lg i{width:12px;height:12px;display:block}
+.bars{display:flex;align-items:flex-end;gap:2px;height:130px;background:var(--s);padding:22px 10px 0;position:relative}
+.bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;position:relative;min-width:0}
+.bars button i{display:block;width:70%;max-width:22px;background:var(--r);border-radius:4px 4px 0 0;min-height:2px}
+.bars button.z i{background:#333}
+.bars button em{position:absolute;top:-18px;font:700 13px "Barlow Condensed",sans-serif;font-style:normal;color:var(--w)}
+.bl{display:flex;gap:2px;background:var(--s);padding:4px 10px 8px}
+.bl span{flex:1;text-align:center;font:700 12px "Barlow Condensed",sans-serif;color:var(--m)}
+.bl span.hoy{color:var(--w)}
+.pc{height:6px;background:#2a2a2a;margin-top:6px}.pc i{display:block;height:100%;background:var(--r)}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="brand">RED CONFIDANT</div><header><button class="back" id="back" hidden aria-label="‹">‹</button><h1 id="ttl"></h1><button id="lang" data-a="lang" aria-label="Idioma / Language">ES</button><span id="logo"></span></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+</div>
+<div id="ov"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="lvl"><div id="cfd"></div><div id="lvlt"></div></div>
+<div id="toast" role="status"></div>
+<script>
+var KEY="pacto-rojo-v2",OLD="pacto-rojo-v1",LANGS=["es","en","pt","fr"],LN=["Español","English","Português","Français"];
+var D={
+tab_h:"Hoy|Today|Hoje|Jour",tab_a:"Áreas|Areas|Áreas|Domaines",tab_r:"Premios|Rewards|Prêmios|Prix",tab_s:"Stats|Stats|Stats|Stats",
+tt_h:"Hoy|Today|Hoje|Aujourd'hui",tt_r:"Recompensas|Rewards|Recompensas|Récompenses",tt_s:"Estadísticas|Statistics|Estatísticas|Statistiques",tt_d:"Área|Area|Área|Domaine",
+lvl:"NIVEL|LEVEL|NÍVEL|NIVEAU",lvlw:"Nivel {0}|Level {0}|Nível {0}|Niveau {0}",lvmax:"Nivel máximo|Max level|Nível máximo|Niveau max",
+habs:"Hábitos|Habits|Hábitos|Habitudes",tasks:"Tareas|Tasks|Tarefas|Tâches",next:"Próximas|Upcoming|Próximas|À venir",doneT:"Completadas|Completed|Concluídas|Terminées",
+prog:"{0} de {1} completados|{0} of {1} done|{0} de {1} concluídos|{0} sur {1} faits",alldone:"¡Día completado!|Day complete!|Dia completo!|Journée terminée !",
+noday:"Nada programado para hoy.|Nothing scheduled today.|Nada programado para hoje.|Rien de prévu aujourd'hui.",
+e0t:"Empieza tu día|Start your day|Comece seu dia|Commence ta journée",e0d:"Crea un hábito o una tarea para verlos aquí.|Create a habit or a task to see it here.|Crie um hábito ou uma tarefa para vê-los aqui.|Crée une habitude ou une tâche pour la voir ici.",
+newh:"Nuevo hábito|New habit|Novo hábito|Nouvelle habitude",newt:"Nueva tarea|New task|Nova tarefa|Nouvelle tâche",newa:"Nueva área|New area|Nova área|Nouveau domaine",
+edh:"Editar hábito|Edit habit|Editar hábito|Modifier l'habitude",edt:"Editar tarea|Edit task|Editar tarefa|Modifier la tâche",eda:"Editar área|Edit area|Editar área|Modifier le domaine",
+plus:"+ Nuevo|+ New|+ Novo|+ Nouveau",plush:"+ Hábito|+ Habit|+ Hábito|+ Habitude",plust:"+ Tarea|+ Task|+ Tarefa|+ Tâche",plusa:"+ Área|+ Area|+ Área|+ Domaine",
+what:"¿Qué quieres crear?|What do you want to create?|O que você quer criar?|Que veux-tu créer ?",
+hd:"Se repite en los días que elijas y suma racha.|Repeats on the days you pick and builds a streak.|Repete nos dias que você escolher e soma sequência.|Se répète les jours choisis et construit une série.",
+td:"Algo que haces una vez, con fecha si quieres.|Something you do once, with an optional date.|Algo que você faz uma vez, com data se quiser.|Une chose à faire une fois, avec une date si tu veux.",
+ttl:"Título|Title|Título|Titre",hph:"Ej. Beber 2 L de agua|E.g. Drink 2 L of water|Ex. Beber 2 L de água|Ex. Boire 2 L d'eau",tph:"Ej. Pagar la luz|E.g. Pay the power bill|Ex. Pagar a conta de luz|Ex. Payer la facture d'électricité",
+area:"Área|Area|Área|Domaine",days:"Días|Days|Dias|Jours",every:"Todos los días|Every day|Todos os dias|Tous les jours",wk:"Entre semana|Weekdays|Dias úteis|En semaine",
+due:"Fecha límite (opcional)|Due date (optional)|Prazo (opcional)|Échéance (facultatif)",xpv:"XP al completar|XP on completion|XP ao concluir|XP à la fin",
+name:"Nombre|Name|Nome|Nom",aph:"Ej. Salud|E.g. Health|Ex. Saúde|Ex. Santé",arcana:"Arcano|Arcana|Arcano|Arcane",
+cancel:"Cancelar|Cancel|Cancelar|Annuler",save:"Guardar|Save|Salvar|Enregistrer",close:"Cerrar|Close|Fechar|Fermer",del:"Eliminar|Delete|Excluir|Supprimer",
+errt:"Escribe un título.|Enter a title.|Digite um título.|Saisis un titre.",errd:"Elige al menos un día.|Pick at least one day.|Escolha pelo menos um dia.|Choisis au moins un jour.",errn:"Escribe un nombre.|Enter a name.|Digite um nome.|Saisis un nom.",
+noarea:"Primero crea un área (Salud, Trabajo…).|Create an area first (Health, Work…).|Crie uma área primeiro (Saúde, Trabalho…).|Crée d'abord un domaine (Santé, Travail…).",
+saved:"Guardado|Saved|Salvo|Enregistré",late:"Vencida|Overdue|Atrasada|En retard",today:"Hoy|Today|Hoje|Aujourd'hui",tomorrow:"Mañana|Tomorrow|Amanhã|Demain",
+streak:"racha {0}|streak {0}|sequência {0}|série {0}",bonus:"+{0}% por racha|+{0}% streak bonus|+{0}% pela sequência|+{0} % de série",
+undo:"Desmarcado (−{0} XP)|Unchecked (−{0} XP)|Desmarcado (−{0} XP)|Décoché (−{0} XP)",
+dq:"¿Eliminar?|Delete?|Excluir?|Supprimer ?",nou:"Esta acción no se puede deshacer.|This can't be undone.|Esta ação não pode ser desfeita.|Cette action est irréversible.",
+daq:"¿Eliminar área?|Delete area?|Excluir área?|Supprimer le domaine ?",dad:"Se borrarán {0} y todos sus hábitos y tareas. No se puede deshacer.|{0} and all its habits and tasks will be deleted. This can't be undone.|{0} e todos os seus hábitos e tarefas serão apagados. Não pode ser desfeito.|{0} et toutes ses habitudes et tâches seront supprimées. Irréversible.",
+nohab:"Sin hábitos en esta área.|No habits in this area.|Sem hábitos nesta área.|Aucune habitude dans ce domaine.",notask:"Sin tareas pendientes.|No pending tasks.|Sem tarefas pendentes.|Aucune tâche en attente.",
+e1t:"Sin áreas|No areas|Sem áreas|Aucun domaine",e1d:"Crea un área de tu vida para empezar a subir de nivel.|Create a life area to start leveling up.|Crie uma área da sua vida para começar a subir de nível.|Crée un domaine de ta vie pour commencer à progresser.",
+delA:"Eliminar área|Delete area|Excluir área|Supprimer le domaine",
+mypts:"Tus puntos|Your points|Seus pontos|Tes points",ptsn:"Canje de recompensas|Reward redemption|Resgate de recompensas|Échange de récompenses",
+ptsi:"Ganas 1 punto por cada hábito o tarea completada y 10 más cada vez que un área sube de nivel.|You earn 1 point for every habit or task completed, plus 10 each time an area levels up.|Você ganha 1 ponto por cada hábito ou tarefa concluída e mais 10 cada vez que uma área sobe de nível.|Tu gagnes 1 point par habitude ou tâche terminée, et 10 de plus chaque fois qu'un domaine monte de niveau.",
+pts:"PUNTOS|POINTS|PONTOS|POINTS",pend:"Pendientes ({0})|Pending ({0})|Pendentes ({0})|En attente ({0})",done:"Canjeadas ({0})|Redeemed ({0})|Resgatadas ({0})|Échangées ({0})",
+plusr:"+ Recompensa|+ Reward|+ Recompensa|+ Récompense",redon:"Canjeada {0}|Redeemed {0}|Resgatada {0}|Échangée {0}",redeem:"Canjear|Redeem|Resgatar|Échanger",
+e2t:"Nada pendiente|Nothing pending|Nada pendente|Rien en attente",e3t:"Nada canjeado|Nothing redeemed|Nada resgatado|Rien d'échangé",e2d:"Las recompensas aparecerán aquí.|Rewards will show up here.|As recompensas aparecerão aqui.|Les récompenses apparaîtront ici.",
+rd:"Descripción|Description|Descrição|Description",rtph:"Ej. Noche de pizza|E.g. Pizza night|Ex. Noite de pizza|Ex. Soirée pizza",rdph:"Detalles de la recompensa|Reward details|Detalhes da recompensa|Détails de la récompense",cost:"Costo en puntos|Cost in points|Custo em pontos|Coût en points",
+radd:"Recompensa añadida|Reward added|Recompensa adicionada|Récompense ajoutée",addr:"Añadir recompensa|Add reward|Adicionar recompensa|Ajouter une récompense",
+rq:"¿Canjear?|Redeem?|Resgatar?|Échanger ?",rdsc:"Vas a canjear «{0}». Costo: {1} puntos.|You are about to redeem “{0}”. Cost: {1} points.|Você vai resgatar “{0}”. Custo: {1} pontos.|Tu vas échanger « {0} ». Coût : {1} points.",
+miss:"Te faltan {0} puntos|You need {0} more points|Faltam {0} pontos|Il te manque {0} points",rok:"¡Canjeada!|Redeemed!|Resgatada!|Échangée !",
+rlv:"{0} alcanzó el nivel {1} (+{2} puntos)|{0} reached level {1} (+{2} points)|{0} alcançou o nível {1} (+{2} pontos)|{0} a atteint le niveau {1} (+{2} points)",rrd:"Canjeada: {0}|Redeemed: {0}|Resgatada: {0}|Échangée : {0}",
+tg_nivel:"Nivel|Level|Nível|Niveau",tg_canje:"Canje|Redeem|Resgate|Échange",
+up:"¡NIVEL ARRIBA!|LEVEL UP!|NÍVEL ACIMA!|NIVEAU SUPÉRIEUR !",ovp:"¡+{0} puntos para canjear!|+{0} points to redeem!|+{0} pontos para resgatar!|+{0} points à échanger !",langh:"Idioma|Language|Idioma|Langue",
+s_today:"Hoy|Today|Hoje|Aujourd'hui",s_week:"Últimos 7 días|Last 7 days|Últimos 7 dias|7 derniers jours",s_best:"Mejor racha activa|Best active streak|Melhor sequência ativa|Meilleure série active",s_month:"Tareas este mes|Tasks this month|Tarefas este mês|Tâches ce mois-ci",
+s_hm:"Cumplimiento de hábitos|Habit completion|Cumprimento de hábitos|Suivi des habitudes",s_hmd:"16 semanas|16 weeks|16 semanas|16 semaines",less:"Menos|Less|Menos|Moins",more:"Más|More|Mais|Plus",
+s_bars:"Completados por día|Completed per day|Concluídos por dia|Terminés par jour",s_barsd:"14 días|14 days|14 dias|14 jours",
+s_per:"Por hábito|By habit|Por hábito|Par habitude",s_perd:"30 días|30 days|30 dias|30 jours",s_cur:"Racha {0} · Mejor {1}|Streak {0} · Best {1}|Sequência {0} · Melhor {1}|Série {0} · Meilleure {1}",
+s_log:"Actividad|Activity|Atividade|Activité",s_none:"Aún no hay datos. Completa hábitos y tareas para ver tu progreso.|No data yet. Complete habits and tasks to see your progress.|Ainda não há dados. Conclua hábitos e tarefas para ver seu progresso.|Pas encore de données. Termine des habitudes et des tâches pour voir ta progression.",
+c_hm:"{0}: {1} de {2} hábitos|{0}: {1} of {2} habits|{0}: {1} de {2} hábitos|{0} : {1} sur {2} habitudes",c_nh:"{0}: sin hábitos programados|{0}: no habits scheduled|{0}: sem hábitos programados|{0} : aucune habitude prévue",
+c_bar:"{0}: {1} hábitos · {2} tareas|{0}: {1} habits · {2} tasks|{0}: {1} hábitos · {2} tarefas|{0} : {1} habitudes · {2} tâches"
+};
+var DW=["L,M,X,J,V,S,D","M,T,W,T,F,S,S","S,T,Q,Q,S,S,D","L,M,M,J,V,S,D"].map(function(x){return x.split(",")});
+var DR2=[["Café o té especial en casa","Prepara tu bebida favorita con calma, sin mirar el reloj.",5],
+["Álbum completo","Escucha un disco entero concentrado solo en la música.",10],
+["Capítulo de manga o anime","Lee un capítulo o ve un episodio sin culpa ni pendientes.",12],
+["Snack alto en proteína","Un gusto rápido que encaja con tu alimentación.",15],
+["Accesorio nuevo de gym","Calcetines, muñequeras o una prenda sencilla.",20],
+["Café en cafetería","Sal a tomar un buen café y cambia de ambiente una hora.",25],
+["Juego indie o DLC","Un título pequeño o complemento para rotar tu catálogo.",28],
+["Cena casual con alguien cercano","Una comida sencilla, sin prisas ni celular.",30],
+["Masaje deportivo","Libera la tensión del entrenamiento o la postura.",45],
+["Restaurante de especialidad","Prueba ese lugar que tienes pendiente por su cocina.",55],
+["Cine, concierto o evento","Una función o espectáculo en vivo.",60],
+["Mejora del setup","Un accesorio para tu escritorio, trabajo o entrenamiento.",65],
+["Día de grooming","Corte, cuidado facial o rutina completa con calma.",70],
+["Salida con pareja o amigos","Un plan de fin de semana preparado con tiempo.",75],
+["Libro físico o edición especial","Un ejemplar que quieras leer y conservar.",80],
+["Hardware o equipo mayor","Una compra de peso para tu estación de trabajo u ocio.",300],
+["Gran meta o viaje corto","Reservado para niveles altos o para cerrar un ciclo.",450]];
+var HS=[["Estiramientos 15 min","Salud",[0,1,2,3,4,5,6],0],["Paseo de 25 min sin audífonos","Salud",[0,1,2,3,4,5,6],0],["Pausa de 20 min sin pantallas","Mente",[0,1,2,3,4],1]];
+var AD=[["Salud|Health|Saúde|Santé","La Fuerza"],["Mente|Mind|Mente|Esprit","La Sacerdotisa"],["Trabajo|Work|Trabalho|Travail","El Emperador"],["Finanzas|Money|Finanças|Finances","La Rueda de la Fortuna"]];
+var ARC=["El Loco","El Mago","La Sacerdotisa","La Emperatriz","El Emperador","El Hierofante","Los Enamorados","El Carro","La Fuerza","El Ermitaño","La Rueda de la Fortuna","La Justicia","El Colgado","La Muerte","La Templanza","El Diablo","La Torre","La Estrella","La Luna","El Sol","El Juicio","El Mundo"];
+var ARCT=["The Fool,The Magician,The High Priestess,The Empress,The Emperor,The Hierophant,The Lovers,The Chariot,Strength,The Hermit,Wheel of Fortune,Justice,The Hanged Man,Death,Temperance,The Devil,The Tower,The Star,The Moon,The Sun,Judgement,The World","O Louco,O Mago,A Sacerdotisa,A Imperatriz,O Imperador,O Hierofante,Os Enamorados,O Carro,A Força,O Eremita,A Roda da Fortuna,A Justiça,O Enforcado,A Morte,A Temperança,O Diabo,A Torre,A Estrela,A Lua,O Sol,O Julgamento,O Mundo","Le Mat,Le Bateleur,La Papesse,L'Impératrice,L'Empereur,Le Pape,L'Amoureux,Le Chariot,La Force,L'Hermite,La Roue de Fortune,La Justice,Le Pendu,La Mort,La Tempérance,Le Diable,La Maison Dieu,L'Étoile,La Lune,Le Soleil,Le Jugement,Le Monde"].map(function(x){return x.split(",")});
+var DR=[["Cheat meal","Come ese antojo sin culpa: tu comida favorita.",30,"Cheat meal|Cheat meal|Cheat meal","Eat that craving guilt-free: your favorite food.|Coma aquela vontade sem culpa: sua comida favorita.|Mange cette envie sans culpabilité : ton plat préféré."],
+["Tarde libre","Una tarde sin obligaciones, solo para ti.",40,"Free afternoon|Tarde livre|Après-midi libre","An afternoon with no obligations, just for you.|Uma tarde sem obrigações, só para você.|Un après-midi sans obligations, rien que pour toi."],
+["Salida especial","Una salida a un lugar que tengas ganas de conocer.",60,"Special outing|Saída especial|Sortie spéciale","A trip somewhere you've been wanting to discover.|Um passeio a um lugar que você queira conhecer.|Une sortie dans un endroit que tu as envie de découvrir."],
+["Regalo para ti","Un regalo de tu elección para celebrar tu progreso.",100,"A gift for you|Presente para você|Un cadeau pour toi","A gift of your choice to celebrate your progress.|Um presente à sua escolha para celebrar seu progresso.|Un cadeau de ton choix pour fêter ta progression."],
+["Dormir hasta tarde","Una mañana entera sin alarma.",15,"Sleep in|Dormir até tarde|Faire la grasse matinée","A whole morning without an alarm.|Uma manhã inteira sem despertador.|Une matinée entière sans réveil."],
+["Postre favorito","Un postre grande, solo porque sí.",20,"Favorite dessert|Sobremesa favorita|Dessert préféré","A big dessert, just because.|Uma sobremesa grande, só porque sim.|Un gros dessert, juste comme ça."],
+["Pedir comida a domicilio","Elige lo que quieras y pídelo sin culpa.",25,"Order takeout|Pedir comida em casa|Commander à emporter","Pick whatever you want and order it guilt-free.|Escolha o que quiser e peça sem culpa.|Choisis ce que tu veux et commande sans culpabilité."],
+["Noche de películas","Maratón de pelis con snacks y sin interrupciones.",35,"Movie night|Noite de filmes|Soirée cinéma","A movie marathon with snacks and no interruptions.|Maratona de filmes com petiscos e sem interrupções.|Un marathon de films avec des snacks et sans interruption."],
+["Sesión de videojuegos","Una tarde entera jugando sin culpa.",40,"Gaming session|Sessão de videogame|Session de jeux vidéo","A whole afternoon of gaming, guilt-free.|Uma tarde inteira jogando sem culpa.|Un après-midi entier à jouer sans culpabilité."],
+["Spa en casa","Mascarilla, baño largo y música tranquila.",50,"Spa at home|Spa em casa|Spa à la maison","Face mask, long bath and calm music.|Máscara facial, banho longo e música tranquila.|Masque, long bain et musique douce."],
+["Capricho","Algo pequeño que tengas ganas desde hace tiempo.",70,"Treat yourself|Capricho|Petit plaisir","Something small you've wanted for a while.|Algo pequeno que você deseja há tempo.|Un petit quelque chose dont tu as envie depuis un moment."],
+["Excursión de un día","Un viaje corto a un lugar nuevo.",90,"Day trip|Passeio de um dia|Excursion d'une journée","A short trip to somewhere new.|Uma viagem curta a um lugar novo.|Un court voyage vers un nouveau lieu."],
+["Escapada de fin de semana","Un viaje para desconectar y recargar energía.",150,"Weekend getaway|Escapada de fim de semana|Escapade du week-end","A trip to unwind and recharge.|Uma viagem para desconectar e recarregar as energias.|Un voyage pour décompresser et recharger les batteries."]];
+var FIG=["<path d='M24 62 L30 30 L42 48 L50 24 L58 48 L70 30 L76 62 Z M24 62 H76 V70 H24 Z'/><circle cx='30' cy='27' r='4' fill='#e4002b' stroke='none'/><circle cx='50' cy='21' r='4' fill='#e4002b' stroke='none'/><circle cx='70' cy='27' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 32 C44 22 28 22 28 32 C28 42 44 42 50 32 C56 22 72 22 72 32 C72 42 56 42 50 32 Z'/><path d='M34 80 L66 52 M26 80 H74'/><circle cx='68' cy='50' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M26 28 V76 M74 28 V76 M21 28 H31 M69 28 H79 M21 76 H31 M69 76 H79'/><path d='M58 36 A16 16 0 1 0 58 64 A12 12 0 1 1 58 36 Z' fill='#e4002b' stroke='none'/>",
+"<path d='M28 50 L34 30 L42 42 L50 28 L58 42 L66 30 L72 50 Z'/><circle cx='50' cy='40' r='3' fill='#e4002b' stroke='none'/><circle cx='50' cy='64' r='8'/><path d='M50 72 V84 M44 78 H56'/>",
+"<circle cx='50' cy='56' r='16'/><path d='M34 56 H66 M50 40 V72 M50 40 V20 M43 27 H57'/><circle cx='50' cy='56' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 20 V82 M42 30 H58 M38 44 H62 M34 58 H66'/><circle cx='50' cy='20' r='3.5' fill='#e4002b' stroke='none'/>",
+"<path d='M38 68 C14 52 20 34 31 37 C36 39 38 44 38 44 C38 44 40 39 45 37 C56 34 62 52 38 68Z'/><path transform='translate(24 -8)' d='M38 68 C14 52 20 34 31 37 C36 39 38 44 38 44 C38 44 40 39 45 37 C56 34 62 52 38 68Z' fill='#e4002b' stroke='none'/>",
+"<path d='M28 56 H72 V68 H28 Z M32 56 V34 H68 V56 M32 34 L50 24 L68 34'/><circle cx='36' cy='76' r='8'/><circle cx='64' cy='76' r='8'/><circle cx='50' cy='46' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M50 18 L56 33 L70 25 L66 40 L82 44 L68 52 L78 66 L62 62 L58 78 L50 66 L42 78 L38 62 L22 66 L32 52 L18 44 L34 40 L30 25 L44 33 Z'/><circle cx='50' cy='50' r='9'/><circle cx='46' cy='48' r='1.8' fill='#e4002b' stroke='none'/><circle cx='54' cy='48' r='1.8' fill='#e4002b' stroke='none'/><path d='M46 55 Q50 59 54 55'/>",
+"<path d='M44 30 Q50 18 56 30 M40 36 H60 L64 42 H36 Z M38 42 V68 H62 V42 M44 68 V74 H56 V68 M72 26 V82'/><path d='M50 48 L52 54 H58 L53 58 L55 64 L50 60 L45 64 L47 58 L42 54 H48 Z' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='50' r='27'/><path d='M50 23 V77 M23 50 H77 M31 31 L69 69 M69 31 L31 69'/><circle cx='50' cy='50' r='7' fill='#e4002b'/>",
+"<path d='M50 22 V80 M28 34 H72 M28 34 L20 56 H36 Z M72 34 L64 56 H80 Z M36 80 H64'/><circle cx='50' cy='22' r='4' fill='#e4002b' stroke='none'/>",
+"<path d='M24 24 H76 M50 24 V58 M50 46 L36 60 M50 46 L64 60 M42 24 L50 34 L58 24'/><circle cx='50' cy='68' r='9' fill='#e4002b'/>",
+"<path d='M30 52 C30 28 70 28 70 52 C70 60 64 62 64 68 H36 C36 62 30 60 30 52Z M42 68 V78 M50 68 V78 M58 68 V78 M38 78 H62'/><circle cx='42' cy='52' r='6' fill='#e4002b' stroke='none'/><circle cx='58' cy='52' r='6' fill='#e4002b' stroke='none'/><path d='M50 58 L47 64 H53Z'/>",
+"<path d='M22 36 H44 L40 56 H26Z M56 62 H78 L74 82 H60Z'/><path d='M44 40 Q56 42 62 62' stroke='#e4002b'/><circle cx='62' cy='68' r='2.5' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='54' r='27'/><path d='M50 78 L65 31 L25 60 L75 60 L35 31 Z'/><path d='M30 26 Q26 16 34 12 M70 26 Q74 16 66 12' stroke='#e4002b'/>",
+"<path d='M36 38 H64 V82 H36 Z M30 38 V28 H36 V32 H44 V28 H56 V32 H64 V28 H70 V38 Z'/><path d='M58 12 L47 42 H55 L44 68 L66 36 H57 L64 12Z' fill='#e4002b' stroke='none'/>",
+"<path d='M50 20 L55 40 L78 34 L60 50 L74 70 L54 60 L50 82 L46 60 L26 70 L40 50 L22 34 L45 40Z'/><circle cx='22' cy='22' r='3' fill='#e4002b' stroke='none'/><circle cx='78' cy='22' r='3' fill='#e4002b' stroke='none'/><circle cx='22' cy='80' r='3' fill='#e4002b' stroke='none'/><circle cx='78' cy='80' r='3' fill='#e4002b' stroke='none'/>",
+"<path d='M58 22 A22 22 0 1 0 58 62 A16 16 0 1 1 58 22Z'/><path d='M20 82 V68 H28 V82 M72 82 V68 H80 V82'/><path d='M50 66 L46 74 H54Z' fill='#e4002b' stroke='none'/>",
+"<circle cx='50' cy='50' r='14' fill='#e4002b'/><path d='M50 18 V28 M50 72 V82 M18 50 H28 M72 50 H82 M27 27 L34 34 M66 66 L73 73 M73 27 L66 34 M34 66 L27 73'/>",
+"<path d='M22 56 H42 L72 30 V74 L42 56 H22Z'/><path d='M80 44 Q86 52 80 60 M86 36 Q98 52 86 68' stroke='#e4002b'/>",
+"<ellipse cx='50' cy='50' rx='22' ry='28'/><path d='M50 34 L60 50 L50 66 L40 50Z' fill='#e4002b' stroke='none'/><circle cx='22' cy='22' r='3'/><circle cx='78' cy='22' r='3'/><circle cx='22' cy='78' r='3'/><circle cx='78' cy='78' r='3'/>"];
+var ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+var LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#e4002b"/><polygon points="0,0 44,0 0,56" fill="#000"/><polygon points="100,100 56,100 100,44" fill="#000"/><polygon points="100,0 100,30 72,0" fill="#8f0019"/><polygon points="0,100 0,74 28,100" fill="#8f0019"/><polygon points="50.0,2.0 60.5,19.7 79.4,11.5 77.5,32.0 97.6,36.5 84.0,52.0 97.6,67.5 77.5,72.0 79.4,92.5 60.5,84.3 50.0,102.0 39.5,84.3 20.6,92.5 22.5,72.0 2.4,67.5 16.0,52.0 2.4,36.5 22.5,32.0 20.6,11.5 39.5,19.7" fill="#000" stroke="#f6f6f6" stroke-width="1.8" stroke-linejoin="miter"/><polygon points="29,25 71,25 85,40 85,62 69,80 31,80 15,62 15,40" fill="#f6f6f6" stroke="#000" stroke-width="3.5" stroke-linejoin="miter"/><polygon points="16,36 84,36 80,53 62,55 50,49 38,55 20,53" fill="#000"/><polygon points="24,51 34,40 44,51 38,51 34,46 30,51" fill="#f6f6f6"/><polygon points="56,51 66,40 76,51 70,51 66,46 62,51" fill="#f6f6f6"/><polygon points="21,58 50,67 79,58 73,70 62,78 38,78 27,70" fill="#000"/><polygon points="30,60 50,67 70,60 66,65 50,71 34,65" fill="#f6f6f6"/><polygon points="40,78 60,78 56,73 44,73" fill="#e4002b"/></svg>';
+var S=load(),tab="hoy",det=null,rf="pend",sel={};
+var LI=Math.max(0,LANGS.indexOf(S.lang||(navigator.language||"es").slice(0,2)));
+var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg>';
+
+/* ---------- datos ---------- */
+function blank(){return{areas:[],habitos:[],tareas:[],recompensas:[],registro:[],puntos:0}}
+function load(){var d;try{d=JSON.parse(localStorage.getItem(KEY));if(d&&d.areas)return d}catch(e){}
+ d=blank();
+ try{var o=JSON.parse(localStorage.getItem(OLD));if(o){d.puntos=o.puntos||0;d.lang=o.lang;d.base=o.base;
+  d.recompensas=(o.recompensas||[]).map(function(r){return{id:r.id,titulo:r.titulo,desc:r.desc,costo:r.costo,estado:r.estado,t:r.t,fechaCanje:r.fechaCanje}});
+  d.registro=(o.registro||[]).filter(function(x){return x.tipo==="canje"})}}catch(e){}
+ return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(API.on)subir()}
+/* ---------- sincronización con MySQL (API) ---------- */
+var API={on:false,t:null,err:false};
+function subir(){clearTimeout(API.t);API.t=setTimeout(function(){
+ fetch("api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(S)})
+ .then(function(r){if(!r.ok)throw r.status;if(API.err){API.err=false;toast("✓ MySQL")}})
+ .catch(function(){if(!API.err){API.err=true;toast("⚠ Sin conexión con la base de datos")}})},300)}
+function sincronizar(){if(!/^https?:$/.test(location.protocol))return;
+ fetch("api/state",{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+  API.on=true;
+  if(d&&d.areas){S=d;var l=Math.max(0,LANGS.indexOf(S.lang||LANGS[LI]));LI=l;document.documentElement.lang=LANGS[LI];sembrar();render()}
+  else subir(); /* base vacía: sube lo que había en este navegador */
+ }).catch(function(){API.on=false})}
+function sembrar(){var v=S.base||0;
+ if(v<2){S.base=2;(v<1?DR.slice(0,4):[]).concat(DR.slice(4)).forEach(function(x){S.recompensas.push({id:uid(),titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})})}
+ if(!S.sa){S.sa=1;AD.forEach(function(x){S.areas.push({id:uid(),nombre:x[0].split("|")[LI],arcano:x[1],nivel:1,xp:0})})}
+ if(v<3){S.base=3;
+  DR2.forEach(function(x){if(!S.recompensas.some(function(r){return r.titulo===x[0]}))S.recompensas.push({id:uid(),titulo:x[0],desc:x[1],costo:x[2],estado:"pendiente",t:Date.now()})});
+  HS.forEach(function(x){var ar=S.areas.filter(function(a){return a.nombre.toLowerCase()===x[1].toLowerCase()})[0]||S.areas[x[3]]||S.areas[0];
+   if(ar&&!S.habitos.some(function(h){return h.titulo===x[0]}))S.habitos.push({id:uid(),titulo:x[0],area:ar.id,dias:x[2],xp:10,hechos:{},desde:hoy()})})}
+ if(v<4){S.base=4;var NC={"Hardware o equipo mayor":[120,300],"Gran meta o viaje corto":[185,450]};
+  S.recompensas.forEach(function(r){var c=NC[r.titulo];if(c&&r.estado==="pendiente"&&r.costo===c[0])r.costo=c[1]})}
+ save()}
+
+/* ---------- utilidades ---------- */
+function t(k){var p=(D[k]||k).split("|"),s=p[LI]||p[0],i;for(i=1;i<arguments.length;i++)s=s.replace("{"+(i-1)+"}",arguments[i]);return s}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function byId(l,id){return l.filter(function(x){return x.id===id})[0]}
+function area(id){return byId(S.areas,id)}
+function pad(n){return(n<10?"0":"")+n}
+function dk(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function fk(k){var p=k.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function hoy(){return dk(new Date())}
+function addD(k,n){var d=fk(k);d.setDate(d.getDate()+n);return dk(d)}
+function dow(k){return(fk(k).getDay()+6)%7}
+function fecha(x){return new Date(x).toLocaleDateString(LANGS[LI],{day:"numeric",month:"short",year:"numeric"})}
+function fcorta(k){return fk(k).toLocaleDateString(LANGS[LI],{day:"numeric",month:"short"})}
+function fdue(k){var h=hoy();return k===h?t("today"):k===addD(h,1)?t("tomorrow"):fcorta(k)}
+function toast(x){var e=$("toast");e.textContent=x;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2200)}
+function arcN(a){var i=ARC.indexOf(a);return LI&&i>=0?ARCT[LI-1][i]:a}
+function trR(x,k){var w=DR.filter(function(r){return r[k]===x})[0];return LI&&w?w[k+3].split("|")[LI-1]:x}
+function pts(){return S.puntos||0}
+function umb(a){return 40+a.nivel*20}
+var PTS=10;
+
+/* ---------- hábitos y rachas ---------- */
+function toca(h,k){return k>=h.desde&&h.dias.indexOf(dow(k))>=0}
+function racha(h,desde){var k=desde||hoy(),n=0,i;if(!desde&&!h.hechos[k])k=addD(k,-1);
+ for(i=0;i<800&&k>=h.desde;i++){if(toca(h,k)){if(h.hechos[k])n++;else break}k=addD(k,-1)}return n}
+function mejor(h){var k=h.desde,h0=hoy(),n=0,b=0;while(k<=h0){if(toca(h,k)){if(h.hechos[k]){n++;if(n>b)b=n}else if(k<h0)n=0}k=addD(k,1)}return b}
+function pctBon(r){return Math.min(Math.max(r-1,0),10)*5}
+function diasTxt(h){if(h.dias.length===7)return t("every");if(h.dias.join()==="0,1,2,3,4")return t("wk");return h.dias.map(function(i){return DW[LI][i]}).join(" ")}
+
+/* ---------- XP y niveles ---------- */
+function ganar(a,xp){var ups=0;a.xp+=xp;
+ while(a.nivel<10&&a.xp>=umb(a)){a.xp-=umb(a);a.nivel++;ups++;S.puntos=pts()+PTS;S.registro.push({tipo:"nivel",n:a.nombre,l:a.nivel,p:PTS,t:Date.now()})}
+ if(a.nivel>=10)a.xp=0;return ups}
+function quitar(a,xp){if(a)a.xp=Math.max(0,a.xp-xp)}
+function premio(a,lv0,xp,extra){render();if(a.nivel>lv0)overlay(a,lv0,a.nivel);else toast("+"+xp+" XP · +1 pt"+(extra?" · "+extra:""))}
+
+/* ---------- piezas visuales ---------- */
+function icono(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9 5.6 21.6l1.4-7.1-5.3-5 7.2-.9z"/></svg>'}
+function contador(a,big){var h='<div class="cnt'+(big?" big":"")+'" role="img" aria-label="'+t("lvlw",a.nivel)+' / 10">',k;for(k=1;k<=10;k++)h+='<span class="'+(k<=a.nivel?"on":"")+'">'+icono()+'</span>';return h+'</div>'}
+function emblema(i){return "<svg class='emb' viewBox='0 0 100 100' aria-hidden='true'><circle cx='50' cy='50' r='47' fill='none' stroke='#e4002b' stroke-width='2'/><circle cx='50' cy='50' r='41' fill='#1a0004' stroke='#f6f6f6' stroke-width='1' stroke-dasharray='3 3'/><g fill='none' stroke='#f6f6f6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>"+FIG[i]+"</g></svg>"}
+function carta(a,big){var i=Math.max(0,ARC.indexOf(a.arcano));return '<div class="tarot '+(big?"big":"mini")+'"><div class="tn">'+ROM[i]+'</div>'+emblema(i)+(big?'<div class="tname">'+esc(arcN(a.arcano))+'</div><div class="tlv">'+t("lvlw",a.nivel).toUpperCase()+'</div>':'<div class="tn">'+a.nivel+'</div>')+'</div>'}
+function bar(a){var p=a.nivel>=10?100:Math.round(a.xp/umb(a)*100);return '<div class="bar"><i style="width:'+p+'%"></i></div><div class="xp">'+(a.nivel>=10?t("lvmax"):a.xp+" / "+umb(a)+" XP")+'</div>'}
+function empty(tt,d,btns){return '<div class="empty"><b>'+tt+'</b>'+d+(btns?'<br>'+btns:'')+'</div>'}
+function reward(r){var ok=r.estado==="canjeada";return '<div class="card st'+(ok?" done":"")+'"'+(ok?' style="opacity:.75;border-left-color:#555"':'')+'><div class="name" style="font-size:22px">'+esc(trR(r.titulo,0))+'</div>'+(r.desc?'<div style="margin-top:4px">'+esc(trR(r.desc,1))+'</div>':'')+'<div class="row" style="margin-top:8px"><span>'+(ok?'<span class="xp">'+t("redon",fecha(r.fechaCanje))+'</span> ':'')+'<span class="tag">'+r.costo+' pts</span></span>'+(ok?'':'<span><button class="btn sm" data-a="canje" data-id="'+r.id+'"'+(pts()<r.costo?' disabled':'')+'>'+t("redeem")+'</button> <button class="btn sm ghost" data-a="delr" data-id="'+r.id+'" aria-label="'+t("del")+'">✕</button></span>')+'</div></div>'}
+function areaTag(id){var a=area(id);return a?esc(a.nombre):""}
+function itHab(h,k,showDays){var on=!!h.hechos[k],r=racha(h),can=toca(h,k);
+ return '<div class="it'+(on?" ok":"")+'">'+(can?'<button class="ck" data-a="hk" data-id="'+h.id+'" aria-pressed="'+on+'" aria-label="'+esc(h.titulo)+'">'+CHECK+'</button>':'<span class="sp"></span>')+
+ '<button class="tt" data-a="edh" data-id="'+h.id+'"><b>'+esc(h.titulo)+'</b><span class="meta">'+areaTag(h.area)+(showDays?' · '+diasTxt(h):'')+(r?' · <span class="fire">🔥 '+t("streak",r)+'</span>':'')+'</span></button>'+
+ '<div class="qx">+'+(on?h.hechos[k]:Math.round(h.xp*(1+pctBon(r+1)/100)))+'</div></div>'}
+function itTask(x){var on=!!x.hecha,h=hoy(),late=!on&&x.fecha&&x.fecha<h;
+ return '<div class="it'+(on?" ok":"")+'"><button class="ck" data-a="tk" data-id="'+x.id+'" aria-pressed="'+on+'" aria-label="'+esc(x.titulo)+'">'+CHECK+'</button>'+
+ '<button class="tt" data-a="edt" data-id="'+x.id+'"><b>'+esc(x.titulo)+'</b><span class="meta">'+(late?'<span class="tag w">'+t("late")+'</span>':'')+areaTag(x.area)+(x.fecha?' · '+fdue(x.fecha):'')+'</span></button>'+
+ '<div class="qx">+'+(on?x.xpg:x.xp)+'</div></div>'}
+
+/* ---------- pantallas ---------- */
+function vHoy(){var k=hoy(),hs=S.habitos.filter(function(h){return toca(h,k)}),
+ tp=S.tareas.filter(function(x){return !x.hecha&&(!x.fecha||x.fecha<=k)}).sort(function(a,b){return(a.fecha||"9")<(b.fecha||"9")?-1:1}),
+ td=S.tareas.filter(function(x){return x.hecha===k}),
+ tn=S.tareas.filter(function(x){return !x.hecha&&x.fecha>k}).sort(function(a,b){return a.fecha<b.fecha?-1:1}),
+ tot=hs.length+tp.length+td.length,ok=hs.filter(function(h){return h.hechos[k]}).length+td.length,
+ fd=fk(k).toLocaleDateString(LANGS[LI],{weekday:"long",day:"numeric",month:"long"});
+ if(!S.habitos.length&&!S.tareas.length)return '<div class="card st"><div class="arc">'+esc(fd)+'</div></div>'+empty(t("e0t"),t("e0d"),'<button class="btn" data-a="nh">'+t("plush")+'</button><button class="btn alt" data-a="nt">'+t("plust")+'</button>');
+ var h='<div class="card st"><div class="row"><div><div class="arc">'+esc(fd)+'</div><div class="name">'+(tot&&ok===tot?t("alldone"):t("prog",ok,tot))+'</div></div><div class="lv"><small>'+t("pts")+'</small>'+pts()+'</div></div><div class="bar"><i style="width:'+(tot?Math.round(ok/tot*100):0)+'%"></i></div></div>';
+ h+='<div class="sec">'+t("habs")+'<small>'+hs.filter(function(x){return x.hechos[k]}).length+'/'+hs.length+'</small></div>'+(hs.length?hs.map(function(x){return itHab(x,k)}).join(""):'<div class="xp">'+t("noday")+'</div>');
+ h+='<div class="sec">'+t("tasks")+'<small>'+td.length+'/'+(tp.length+td.length)+'</small></div>'+(tp.length+td.length?tp.concat(td).map(itTask).join(""):'<div class="xp">'+t("notask")+'</div>');
+ if(tn.length)h+='<div class="sec">'+t("next")+'</div>'+tn.map(itTask).join("");
+ return h+'<button class="btn fab" data-a="nuevo">'+t("plus")+'</button>'}
+function vAreas(){return S.areas.length?S.areas.map(function(a){var nh=S.habitos.filter(function(h){return h.area===a.id}).length,nt=S.tareas.filter(function(x){return x.area===a.id&&!x.hecha}).length;
+ return '<div class="card" data-a="open" data-id="'+a.id+'"><div class="row"><div class="who">'+carta(a,0)+'<div><div class="arc">'+esc(arcN(a.arcano))+'</div><div class="name">'+esc(a.nombre)+'</div>'+contador(a)+'<div class="xp">'+nh+' '+t("habs").toLowerCase()+' · '+nt+' '+t("tasks").toLowerCase()+'</div></div></div><div class="lv"><small>'+t("lvl")+'</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'}).join("")+'<button class="btn fab" data-a="na">'+t("plusa")+'</button>'
+ :empty(t("e1t"),t("e1d"),'<button class="btn" data-a="na">'+t("newa")+'</button>')}
+function vArea(a){var k=hoy(),hs=S.habitos.filter(function(h){return h.area===a.id}),tp=S.tareas.filter(function(x){return x.area===a.id&&!x.hecha}),td=S.tareas.filter(function(x){return x.area===a.id&&x.hecha}).slice(-10).reverse();
+ return '<div class="hero">'+carta(a,1)+'</div><div class="card st"><div class="row"><div><div class="arc">'+esc(arcN(a.arcano))+'</div><div class="name" style="font-size:34px">'+esc(a.nombre)+'</div>'+contador(a,1)+'</div><div class="lv"><small>'+t("lvl")+'</small>'+a.nivel+'</div></div>'+bar(a)+'</div>'+
+ '<div class="acts"><button class="btn" data-a="nh" data-id="'+a.id+'">'+t("plush")+'</button><button class="btn alt" data-a="nt" data-id="'+a.id+'">'+t("plust")+'</button></div>'+
+ '<div class="sec">'+t("habs")+'</div>'+(hs.length?hs.map(function(h){return itHab(h,k,1)}).join(""):'<div class="xp">'+t("nohab")+'</div>')+
+ '<div class="sec">'+t("tasks")+'</div>'+(tp.length?tp.map(itTask).join(""):'<div class="xp">'+t("notask")+'</div>')+
+ (td.length?'<div class="sec">'+t("doneT")+'</div>'+td.map(function(x){return '<div class="log">'+esc(x.titulo)+'<small>+'+x.xpg+' XP · '+fcorta(x.hecha)+'</small></div>'}).join(""):'')+
+ '<div class="acts" style="margin-top:24px"><button class="btn ghost sm" data-a="ea">'+t("eda")+'</button><button class="btn ghost sm" data-a="dela">'+t("delA")+'</button></div>'}
+function vRecs(){var p=S.recompensas.filter(function(r){return r.estado==="pendiente"}),c=S.recompensas.filter(function(r){return r.estado==="canjeada"}),l=rf==="pend"?p:c;
+ return '<div class="card st"><div class="row"><div><div class="arc">'+t("mypts")+'</div><div class="name">'+t("ptsn")+'</div></div><div class="lv"><small>'+t("pts")+'</small>'+pts()+'</div></div><div class="xp">'+t("ptsi")+'</div></div>'+
+ '<div class="seg"><button class="btn sm '+(rf==="pend"?"":"ghost")+'" data-a="rf" data-id="pend">'+t("pend",p.length)+'</button><button class="btn sm '+(rf==="ok"?"":"ghost")+'" data-a="rf" data-id="ok">'+t("done",c.length)+'</button></div>'+
+ (l.length?l.map(reward).join(""):empty(t(rf==="pend"?"e2t":"e3t"),t("e2d")))+'<button class="btn fab" data-a="nrec">'+t("plusr")+'</button>'}
+
+/* ---------- estadísticas ---------- */
+function diaHab(k){var n=0,d=0;S.habitos.forEach(function(h){if(toca(h,k)){n++;if(h.hechos[k])d++}});return{n:n,d:d}}
+function diaTask(k){return S.tareas.filter(function(x){return x.hecha===k}).length}
+function vStats(){var k=hoy(),i,h="";
+ if(!S.habitos.length&&!S.tareas.length)return empty(t("tt_s"),t("s_none"));
+ var td=diaHab(k),tt=S.tareas.filter(function(x){return x.hecha===k||(!x.hecha&&(!x.fecha||x.fecha<=k))}),
+  hoyP=td.n+tt.length?Math.round((td.d+diaTask(k))/(td.n+tt.length)*100):0,
+  wn=0,wd=0;for(i=0;i<7;i++){var q=diaHab(addD(k,-i));wn+=q.n;wd+=q.d}
+ var best=S.habitos.reduce(function(m,x){return Math.max(m,racha(x))},0),mes=k.slice(0,7),tm=S.tareas.filter(function(x){return x.hecha&&x.hecha.slice(0,7)===mes}).length;
+ h+='<div class="tiles"><div class="tile"><b>'+hoyP+'%</b><small>'+t("s_today")+'</small></div><div class="tile"><b>'+(wn?Math.round(wd/wn*100):0)+'%</b><small>'+t("s_week")+'</small></div><div class="tile"><b>🔥 '+best+'</b><small>'+t("s_best")+'</small></div><div class="tile"><b>'+tm+'</b><small>'+t("s_month")+'</small></div></div>';
+ /* mapa de calor: 16 semanas, columnas = semanas (lunes arriba) */
+ var W=16,start=addD(k,-(dow(k)+7*(W-1))),c='<div class="hm" role="img" aria-label="'+esc(t("s_hm"))+'" style="grid-template-columns:auto repeat('+W+',1fr)">';
+ for(i=0;i<7;i++)c+='<span>'+(i%2?"":DW[LI][i])+'</span>';
+ for(i=0;i<W*7;i++){var dkey=addD(start,i),cls,tip;
+  if(dkey>k){c+='<i class="f"></i>';continue}
+  var r=diaHab(dkey);
+  if(!r.n){cls="n";tip=t("c_nh",fcorta(dkey))}else{var p=r.d/r.n;cls=p===0?"":p<.34?"l1":p<.67?"l2":p<1?"l3":"l4";tip=t("c_hm",fcorta(dkey),r.d,r.n)}
+  c+='<i class="'+cls+(dkey===k?" hoy":"")+'" title="'+esc(tip)+'" data-a="tip" data-id="'+esc(tip)+'"></i>'}
+ c+='</div><div class="lg">'+t("less")+' <i style="background:#262626"></i><i style="background:#5a0614"></i><i style="background:#94021f"></i><i style="background:#e4002b"></i><i style="background:#ff5a72"></i> '+t("more")+'</div>';
+ h+='<div class="sec">'+t("s_hm")+'<small>'+t("s_hmd")+'</small></div>'+c;
+ /* barras: 14 días */
+ var vals=[],mx=1;for(i=13;i>=0;i--){var dk2=addD(k,-i),hh=diaHab(dk2).d,tk=diaTask(dk2);vals.push({k:dk2,h:hh,t:tk,v:hh+tk});mx=Math.max(mx,hh+tk)}
+ var vmax=Math.max.apply(null,vals.map(function(v){return v.v}));
+ h+='<div class="sec">'+t("s_bars")+'<small>'+t("s_barsd")+'</small></div><div class="bars" role="img" aria-label="'+esc(t("s_bars"))+'">'+vals.map(function(v){var tip=t("c_bar",fcorta(v.k),v.h,v.t);
+  return '<button class="'+(v.v?"":"z")+'" title="'+esc(tip)+'" data-a="tip" data-id="'+esc(tip)+'" aria-label="'+esc(tip)+'">'+((v.v&&v.v===vmax)||v.k===k?'<em>'+v.v+'</em>':'')+'<i style="height:'+Math.max(2,v.v/mx*100)+'%"></i></button>'}).join("")+'</div><div class="bl">'+vals.map(function(v){return '<span class="'+(v.k===k?"hoy":"")+'">'+DW[LI][dow(v.k)]+'</span>'}).join("")+'</div>';
+ /* por hábito */
+ if(S.habitos.length){h+='<div class="sec">'+t("s_per")+'<small>'+t("s_perd")+'</small></div>'+S.habitos.map(function(x){var n=0,d=0,j;for(j=0;j<30;j++){var kk=addD(k,-j);if(toca(x,kk)){n++;if(x.hechos[kk])d++}}var p=n?Math.round(d/n*100):0;
+  return '<div class="log"><div class="row"><b>'+esc(x.titulo)+'</b><span class="qx" style="color:var(--w)">'+p+'%</span></div><small>'+areaTag(x.area)+' · '+t("s_cur",racha(x),mejor(x))+'</small><div class="pc"><i style="width:'+p+'%"></i></div></div>'}).join("")}
+ /* actividad */
+ if(S.registro.length)h+='<div class="sec">'+t("s_log")+'</div>'+S.registro.slice(-20).reverse().map(function(x){return '<div class="log"><span class="tag">'+t("tg_"+x.tipo)+'</span>'+esc(x.tipo==="nivel"?t("rlv",x.n,x.l,x.p||PTS):t("rrd",trR(x.ti,0)))+'<small>'+fecha(x.t)+'</small></div>'}).join("");
+ return h}
+
+function render(){
+ var m=$("main"),h,vk=det?"d"+det:tab,a=det&&area(det);
+ if(det&&!a){det=null;vk=tab}
+ $("back").hidden=!det;$("lang").textContent=LANGS[LI].toUpperCase();
+ if(vk!==render.k){render.k=vk;[m,$("ttl")].forEach(function(e){e.classList.remove("enter");void e.offsetWidth;e.classList.add("enter")})}
+ $("ttl").textContent=det?t("tt_d"):t({hoy:"tt_h",areas:"tab_a",recs:"tt_r",stats:"tt_s"}[tab]);
+ $("nav").innerHTML=[["hoy","tab_h"],["areas","tab_a"],["recs","tab_r"],["stats","tab_s"]].map(function(x){return '<button data-a="tab" data-id="'+x[0]+'" class="'+(!det&&tab===x[0]?"on":"")+'">'+t(x[1])+'</button>'}).join("");
+ h=det?vArea(a):tab==="hoy"?vHoy():tab==="areas"?vAreas():tab==="recs"?vRecs():vStats();
+ m.innerHTML=h}
+
+/* ---------- formularios ---------- */
+function open_(h){$("sheet").innerHTML=h;$("ov").classList.add("show");var i=$("sheet").querySelector("input,textarea");if(i&&i.type!=="date")setTimeout(function(){i.focus()},50)}
+function close_(){$("ov").classList.remove("show")}
+function confirm_(q,d,label,fn){open_('<h2>'+q+'</h2><div>'+d+'</div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" id="ok">'+label+'</button></div>');$("ok").onclick=function(){close_();fn()}}
+function stepper(id,v,min,max,st){return '<div class="step"><button class="btn ghost" data-a="st" data-id="'+id+'" data-d="-'+st+'" aria-label="−">−</button><output id="'+id+'" data-min="'+min+'" data-max="'+max+'">'+v+'</output><button class="btn" data-a="st" data-id="'+id+'" data-d="'+st+'" aria-label="+">+</button></div>'}
+function selArea(cur){return '<label for="fa">'+t("area")+'</label><select id="fa">'+S.areas.map(function(a){return '<option value="'+a.id+'"'+(a.id===cur?" selected":"")+'>'+esc(a.nombre)+'</option>'}).join("")+'</select>'}
+function acts(okA,delA,id){return '<div class="err" id="er"></div><div class="acts"><button class="btn ghost" data-a="x">'+t("cancel")+'</button><button class="btn" data-a="'+okA+'"'+(id?' data-id="'+id+'"':'')+'>'+t("save")+'</button></div>'+(id&&delA?'<div class="acts"><button class="btn ghost sm" data-a="'+delA+'" data-id="'+id+'">'+t("del")+'</button></div>':'')}
+function sinAreas(){if(S.areas.length)return false;open_('<h2>'+t("e1t")+'</h2><div>'+t("noarea")+'</div><div class="acts"><button class="btn ghost" data-a="x">'+t("close")+'</button><button class="btn" data-a="na">'+t("newa")+'</button></div>');return true}
+function formElegir(){open_('<h2>'+t("what")+'</h2><button class="card" style="width:100%;text-align:left;color:inherit;font:inherit;border-top:0;border-right:0;border-bottom:0" data-a="nh"><div class="name">'+t("newh")+'</div><div class="xp">'+t("hd")+'</div></button><button class="card" style="width:100%;text-align:left;color:inherit;font:inherit;border-top:0;border-right:0;border-bottom:0" data-a="nt"><div class="name">'+t("newt")+'</div><div class="xp">'+t("td")+'</div></button>')}
+function formHab(h,pre){if(sinAreas())return;sel={dias:h?h.dias.slice():[0,1,2,3,4,5,6]};
+ open_('<h2>'+t(h?"edh":"newh")+'</h2><label for="ft">'+t("ttl")+'</label><input id="ft" maxlength="60" placeholder="'+esc(t("hph"))+'" value="'+(h?esc(h.titulo):"")+'">'+selArea(h?h.area:pre||(det||""))+
+ '<label>'+t("days")+'</label><div class="chips days">'+DW[LI].map(function(d,i){return '<button class="chip dch'+(sel.dias.indexOf(i)>=0?" on":"")+'" data-a="dia" data-id="'+i+'" aria-pressed="'+(sel.dias.indexOf(i)>=0)+'">'+d+'</button>'}).join("")+'</div>'+
+ '<div class="chips" style="margin-top:8px"><button class="chip" data-a="dset" data-id="all">'+t("every")+'</button><button class="chip" data-a="dset" data-id="wk">'+t("wk")+'</button></div>'+
+ '<label>'+t("xpv")+'</label>'+stepper("fx",h?h.xp:15,5,100,5)+acts("gh","delh",h&&h.id))}
+function formTask(x,pre){if(sinAreas())return;
+ open_('<h2>'+t(x?"edt":"newt")+'</h2><label for="ft">'+t("ttl")+'</label><input id="ft" maxlength="60" placeholder="'+esc(t("tph"))+'" value="'+(x?esc(x.titulo):"")+'">'+selArea(x?x.area:pre||(det||""))+
+ '<label for="fd">'+t("due")+'</label><input id="fd" type="date" value="'+(x&&x.fecha?x.fecha:"")+'">'+
+ '<label>'+t("xpv")+'</label>'+stepper("fx",x?x.xp:20,5,100,5)+acts("gt","delt",x&&x.id))}
+function formArea(a){sel={};open_('<h2>'+t(a?"eda":"newa")+'</h2><label for="fn">'+t("name")+'</label><input id="fn" maxlength="30" placeholder="'+esc(t("aph"))+'" value="'+(a?esc(a.nombre):"")+'"><label for="fa2">'+t("arcana")+'</label><select id="fa2">'+ARC.map(function(x){return '<option value="'+x+'"'+(a&&a.arcano===x?" selected":"")+'>'+esc(arcN(x))+'</option>'}).join("")+'</select>'+acts("ga",null,a&&a.id))}
+function formRec(){open_('<h2>'+t("addr")+'</h2><label for="rt">'+t("ttl")+'</label><input id="rt" maxlength="60" placeholder="'+esc(t("rtph"))+'"><label for="rd">'+t("rd")+'</label><textarea id="rd" maxlength="240" placeholder="'+esc(t("rdph"))+'"></textarea><label>'+t("cost")+'</label>'+stepper("rc",20,5,500,5)+acts("gr"))}
+function formIdioma(){open_('<h2>'+t("langh")+'</h2>'+LANGS.map(function(c,i){return '<button class="btn'+(i===LI?"":" ghost")+'" style="width:100%;margin-bottom:8px" data-a="setlang" data-id="'+i+'">'+LN[i]+'</button>'}).join(""))}
+function pintaDias(){[].forEach.call(document.querySelectorAll(".dch"),function(c){var on=sel.dias.indexOf(+c.dataset.id)>=0;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on)})}
+
+function overlay(am,from,to){var lo=from,hi=to,c='<div class="cnt big ov">',h="",k;
+ for(k=1;k<=10;k++)c+='<span class="'+(k<=lo?"on":k<=hi?"gain":"")+'"'+(k>lo&&k<=hi?' style="animation-delay:'+(.7+(k-from-1)*.4).toFixed(2)+'s"':"")+'>'+icono()+'</span>';
+ c+='</div>';
+ for(k=0;k<24;k++)h+='<i class="cf" style="left:'+(Math.random()*100|0)+'%;width:'+(16+(Math.random()*22|0))+'px;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.5).toFixed(2)+'s">'+icono()+'</i>';
+ $("cfd").innerHTML=h;
+ $("lvlt").innerHTML='<small class="up">'+t("up")+'</small>'+esc(am.nombre)+'<br>'+t("lvlw",to)+c+'<span>'+t("ovp",PTS*(to-from))+'</span>';
+ $("lvl").className="show"}
+function cierraLvl(){$("lvl").className=""}
+
+/* ---------- acciones ---------- */
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-a]");if(!el){if(e.target.id==="ov")close_();return}
+ var a=el.dataset.a,id=el.dataset.id,v,x,ar,lv0;
+ if(a==="tab"){tab=id;det=null;render();$("main").scrollTop=0}
+ else if(a==="open"){det=id;render();$("main").scrollTop=0}
+ else if(a==="rf"){rf=id;render()}
+ else if(a==="x")close_();
+ else if(a==="tip")toast(id);
+ else if(a==="lang")formIdioma();
+ else if(a==="setlang"){LI=+id;S.lang=LANGS[LI];save();document.documentElement.lang=LANGS[LI];close_();render()}
+ else if(a==="nuevo")formElegir();
+ else if(a==="nh")formHab(null,id);
+ else if(a==="nt")formTask(null,id);
+ else if(a==="na")formArea();
+ else if(a==="ea")formArea(area(det));
+ else if(a==="edh")formHab(byId(S.habitos,id));
+ else if(a==="edt")formTask(byId(S.tareas,id));
+ else if(a==="nrec")formRec();
+ else if(a==="st"){var o=$(id);v=+o.textContent+ +el.dataset.d;o.textContent=Math.max(+o.dataset.min,Math.min(+o.dataset.max,v))}
+ else if(a==="dia"){v=+id;x=sel.dias.indexOf(v);if(x>=0)sel.dias.splice(x,1);else sel.dias.push(v);sel.dias.sort();pintaDias()}
+ else if(a==="dset"){sel.dias=id==="all"?[0,1,2,3,4,5,6]:[0,1,2,3,4];pintaDias()}
+ else if(a==="gh"){var ti=$("ft").value.trim();if(!ti){$("er").textContent=t("errt");return}if(!sel.dias.length){$("er").textContent=t("errd");return}
+  x=id?byId(S.habitos,id):{id:uid(),hechos:{},desde:hoy()};x.titulo=ti;x.area=$("fa").value;x.dias=sel.dias.slice();x.xp=+$("fx").textContent;if(!id)S.habitos.push(x);save();close_();render();toast(t("saved"))}
+ else if(a==="gt"){var tt=$("ft").value.trim();if(!tt){$("er").textContent=t("errt");return}
+  x=id?byId(S.tareas,id):{id:uid(),hecha:null,creada:Date.now()};x.titulo=tt;x.area=$("fa").value;x.fecha=$("fd").value||"";x.xp=+$("fx").textContent;if(!id)S.tareas.push(x);save();close_();render();toast(t("saved"))}
+ else if(a==="ga"){var n=$("fn").value.trim();if(!n){$("er").textContent=t("errn");return}
+  x=id?area(id):{id:uid(),nivel:1,xp:0};x.nombre=n;x.arcano=$("fa2").value;if(!id){S.areas.push(x);tab="areas";det=x.id}save();close_();render();toast(t("saved"))}
+ else if(a==="gr"){var rt=$("rt").value.trim();if(!rt){$("er").textContent=t("errt");return}
+  S.recompensas.push({id:uid(),costo:+$("rc").textContent,titulo:rt,desc:$("rd").value.trim(),estado:"pendiente",t:Date.now()});save();close_();rf="pend";render();toast(t("radd"))}
+ else if(a==="hk"){x=byId(S.habitos,id);var k=hoy();ar=area(x.area);if(!x||!toca(x,k))return;
+  if(x.hechos[k]){quitar(ar,x.hechos[k]);if(x.pk===k){S.puntos=Math.max(0,pts()-1);x.pk=null}var un=x.hechos[k];delete x.hechos[k];save();render();toast(t("undo",un));return}
+  var r=racha(x)+1,b=pctBon(r),xp=Math.round(x.xp*(1+b/100));x.hechos[k]=xp;x.pk=k;S.puntos=pts()+1;lv0=ar?ar.nivel:0;if(ar)ganar(ar,xp);save();
+  premio(ar||{nivel:0},lv0,xp,(r>1?"🔥 "+t("streak",r):"")+(b?" ("+t("bonus",b)+")":""))}
+ else if(a==="tk"){x=byId(S.tareas,id);if(!x)return;ar=area(x.area);
+  if(x.hecha){quitar(ar,x.xpg||0);if(x.pt){S.puntos=Math.max(0,pts()-1);x.pt=0}x.hecha=null;save();render();toast(t("undo",x.xpg||0));return}
+  x.hecha=hoy();x.xpg=x.xp;x.pt=1;S.puntos=pts()+1;lv0=ar?ar.nivel:0;if(ar)ganar(ar,x.xp);save();premio(ar||{nivel:0},lv0,x.xp)}
+ else if(a==="delh"){confirm_(t("dq"),t("nou"),t("del"),function(){S.habitos=S.habitos.filter(function(q){return q.id!==id});save();render()})}
+ else if(a==="delt"){confirm_(t("dq"),t("nou"),t("del"),function(){S.tareas=S.tareas.filter(function(q){return q.id!==id});save();render()})}
+ else if(a==="dela"){ar=area(det);confirm_(t("daq"),t("dad",esc(ar.nombre)),t("del"),function(){S.areas=S.areas.filter(function(q){return q.id!==ar.id});S.habitos=S.habitos.filter(function(q){return q.area!==ar.id});S.tareas=S.tareas.filter(function(q){return q.area!==ar.id});save();det=null;render()})}
+ else if(a==="canje"){var rw=byId(S.recompensas,id);if(pts()<rw.costo){toast(t("miss",rw.costo-pts()));return}
+  confirm_(t("rq"),t("rdsc",esc(trR(rw.titulo,0)),rw.costo),t("redeem"),function(){rw.estado="canjeada";rw.fechaCanje=Date.now();S.puntos=pts()-rw.costo;S.registro.push({tipo:"canje",ti:rw.titulo,t:Date.now()});save();render();toast(t("rok"))})}
+ else if(a==="delr"){confirm_(t("dq"),t("nou"),t("del"),function(){S.recompensas=S.recompensas.filter(function(q){return q.id!==id});save();render()})}
+});
+sembrar();$("logo").innerHTML=LOGO;document.documentElement.lang=LANGS[LI];
+try{var fl=document.createElement("link");fl.rel="icon";fl.href="data:image/svg+xml,"+encodeURIComponent(LOGO);document.head.appendChild(fl)}catch(e){}
+$("back").onclick=function(){det=null;render()};
+$("lvl").onclick=cierraLvl;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){close_();cierraLvl()}});
+var dia0=hoy();document.addEventListener("visibilitychange",function(){if(!document.hidden&&hoy()!==dia0){dia0=hoy();render()}});
+render();
+sincronizar();
+</script>
+</body>
+</html>

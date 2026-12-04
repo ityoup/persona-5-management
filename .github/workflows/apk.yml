@@ -1,0 +1,43 @@
+name: Compilar APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npx cap add android
+      - name: Poner ícono
+        run: |
+          RES=android/app/src/main/res
+          [ -d assets/res ] && cp -r assets/res/. $RES/ || echo "no hay carpeta assets/res"
+          mkdir -p $RES/mipmap-anydpi-v26 $RES/values
+          for n in ic_launcher ic_launcher_round; do
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n<background android:drawable="@color/ic_launcher_background"/>\n<foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n' > $RES/mipmap-anydpi-v26/$n.xml
+          done
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n<color name="ic_launcher_background">#E4002B</color>\n</resources>\n' > $RES/values/ic_launcher_background.xml
+          python3 - <<'PY'
+          import zlib, struct, glob
+          def chunk(t, d):
+              c = struct.pack('>I', len(d)) + t + d
+              return c + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+          png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 1, 1, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(b'\x00\xe4\x00\x2b\xff')) + chunk(b'IEND', b'')
+          for d in glob.glob('android/app/src/main/res/mipmap-*dpi'):
+              open(d + '/ic_launcher_background.png', 'wb').write(png)
+          PY
+          grep -rn "ic_launcher_background" $RES || true
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacto-rojo-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

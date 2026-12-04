@@ -1,0 +1,6 @@
+.git
+.github
+android
+node_modules
+server/node_modules
+assets

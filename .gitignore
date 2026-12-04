@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+server/node_modules/
+package-lock.json
+server/package-lock.json
+
+# Proyecto Android generado por Capacitor (se crea con `npx cap add android`)
+android/
+
+# Variables de entorno y secretos (contraseñas de MySQL, etc.)
+.env
+.env.*
+!.env.example
+
+# Volcados de base de datos
+*.sql.gz
+dump*.sql
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-pacto-root}
+      MYSQL_DATABASE: pacto_rojo
+      MYSQL_USER: pacto
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pacto}
+      TZ: ${TZ:-America/Mexico_City}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    ports:
+      - "127.0.0.1:3307:3306"   # 3307 en tu equipo para no chocar con tu MySQL local
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -upacto -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: pacto
+      DB_PASSWORD: ${MYSQL_PASSWORD:-pacto}
+      DB_NAME: pacto_rojo
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  db_data:
